@@ -600,6 +600,10 @@ void setup() {
 
   prefs.begin("mediguard", false);
   customServerUrl = prefs.getString("api_url", "");
+  if (String(API_BASE_URL).startsWith("https://") && customServerUrl.startsWith("http://192.168.")) {
+    customServerUrl = "";
+    prefs.remove("api_url");
+  }
 
   Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
   Wire.setClock(50000);
