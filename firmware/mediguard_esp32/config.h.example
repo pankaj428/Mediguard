@@ -1,0 +1,31 @@
+#pragma once
+
+// Copy this file to config.h and customize if needed.
+// Do not commit config.h (it is listed in .gitignore).
+
+// Optional initial home Wi-Fi (used automatically if available;
+// otherwise ESP32 opens "MediGuard-Setup" hotspot so you can pick ANY Wi-Fi from your phone!)
+#define WIFI_SSID "YOUR_HOME_WIFI_NAME"
+#define WIFI_PASSWORD "YOUR_HOME_WIFI_PASSWORD"
+
+// Primary API URL (laptop local IP on home Wi-Fi)
+#define API_BASE_URL "http://192.168.29.31:4000"
+
+// Fallback Mac Bonjour hostname (used automatically on phone hotspot when IP changes)
+#define API_MDNS_HOST "Pankajs-MacBook-Air"
+#define API_PORT 4000
+
+// Must match ESP32_DEVICE_TOKEN in backend/.env
+#define DEVICE_TOKEN "mediguard_esp32_local_token_change_me"
+
+// Firmware & Polling Settings (3s polling makes dashboard remote buttons feel instant)
+#define FIRMWARE_VERSION "2.0.0"
+#define POLL_INTERVAL_MS 3000
+
+// LCD I2C Settings (PCF8574T default is 0x27; some modules use 0x3F)
+#define LCD_I2C_ADDR 0x27
+
+// Buzzer Type:
+// true  = Active Buzzer (beeps on steady 5V DC)
+// false = Passive Buzzer (needs PWM tone)
+#define BUZZER_IS_ACTIVE true

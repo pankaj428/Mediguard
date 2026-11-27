@@ -1,0 +1,21 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+backend/bin/
+
+# Environment files
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# ESP32 local secrets
+firmware/mediguard_esp32/config.h
+
+# Large local OCR model cache
+frontend/eng.traineddata
+
+# Logs & OS files
+*.log
+.DS_Store

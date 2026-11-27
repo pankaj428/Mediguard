@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mediguard-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-mediguard_root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-mediguard}
+      MYSQL_USER: ${MYSQL_USER:-mediguard_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-mediguard_pass}
+      TZ: Asia/Kolkata
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mediguard_mysql_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-mediguard_root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mediguard_mysql_data:
